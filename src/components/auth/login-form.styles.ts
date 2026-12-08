@@ -1,7 +1,7 @@
 import { StyleSheet } from 'react-native';
 
-const styles = StyleSheet.create({
-  contianer: {
+export const styles = StyleSheet.create({
+  container: {
     gap: 12,
   },
   input: {
@@ -9,5 +9,8 @@ const styles = StyleSheet.create({
     borderColor: '#888',
     borderRadius: 8,
     padding: 12,
+  },
+  error: {
+    color: '#b00020',
   },
 });
