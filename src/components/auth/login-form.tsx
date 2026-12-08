@@ -1,8 +1,8 @@
-import { useState } from "react";
-import { ActionButton } from "@/components/common/action-button";
-import styles from "./login-form.styles";
-import type { LoginCredentials } from "@/types/auth";
-import { Text, TextInput, View } from "react-native";
+import { useState } from 'react';
+import { ActionButton } from '@/components/common/action-button';
+import styles from './login-form.styles';
+import type { LoginCredentials } from '@/types/auth';
+import { Text, TextInput, View } from 'react-native';
 
 type LoginFormProps = {
   onSubmit: (credentials: LoginCredentials) => void;
@@ -10,18 +10,18 @@ type LoginFormProps = {
 };
 
 export function LoginForm({ onSubmit, isSubmitting = false }: LoginFormProps) {
-  const [username, setUsername] = useState("");
-  const [password, setPassword] = useState("");
-  const [usernameError, setUsernameError] = useState("");
-  const [passwordError, setPasswordError] = useState("");
+  const [username, setUsername] = useState('');
+  const [password, setPassword] = useState('');
+  const [usernameError, setUsernameError] = useState('');
+  const [passwordError, setPasswordError] = useState('');
 
   function handleSubmit() {
     const trimmedUsername = username.trim();
 
     const nextUsernameError = trimmedUsername
-      ? ""
-      : "Enter your username or email.";
-    const nextPasswordError = password ? "" : "Enter your password.";
+      ? ''
+      : 'Enter your username or email.';
+    const nextPasswordError = password ? '' : 'Enter your password.';
 
     setUsernameError(nextUsernameError);
     setPasswordError(nextPasswordError);
@@ -47,7 +47,7 @@ export function LoginForm({ onSubmit, isSubmitting = false }: LoginFormProps) {
         autoCorrect={false}
         placeholder="Enter username or email"
       />
-      {usernameError !== "" && (
+      {usernameError !== '' && (
         <Text style={styles.error}>{usernameError}</Text>
       )}
       <Text>Password</Text>
@@ -58,12 +58,12 @@ export function LoginForm({ onSubmit, isSubmitting = false }: LoginFormProps) {
         secureTextEntry
         placeholder="Enter a password"
       />
-      {passwordError !== "" && (
+      {passwordError !== '' && (
         <Text style={styles.error}>{passwordError}</Text>
       )}
       <View>
         <ActionButton
-          label={isSubmitting ? "Signing in…" : "Sign in"}
+          label={isSubmitting ? 'Signing in…' : 'Sign in'}
           onPress={handleSubmit}
           disabled={isSubmitting}
         />

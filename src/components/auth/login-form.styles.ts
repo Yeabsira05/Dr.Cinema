@@ -1,4 +1,4 @@
-import { StyleSheet } from "react-native";
+import { StyleSheet } from 'react-native';
 
 const styles = StyleSheet.create({
   contianer: {
@@ -6,7 +6,7 @@ const styles = StyleSheet.create({
   },
   input: {
     borderWidth: 1,
-    borderColor: "#888",
+    borderColor: '#888',
     borderRadius: 8,
     padding: 12,
   },

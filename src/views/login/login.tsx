@@ -1,11 +1,11 @@
-import { LoginForm } from "@/components/auth/login-form";
-import type { LoginCredentials } from "@/types/auth";
-import { Alert, Text, View } from "react-native";
-import styles from "./login.styles";
+import { LoginForm } from '@/components/auth/login-form';
+import type { LoginCredentials } from '@/types/auth';
+import { Alert, Text, View } from 'react-native';
+import styles from './login.styles';
 
 export function LoginView() {
   function handleLogin(_credentials: LoginCredentials) {
-    Alert.alert("Form valid", "Ready to connect to the login API.");
+    Alert.alert('Form valid', 'Ready to connect to the login API.');
   }
 
   return (
