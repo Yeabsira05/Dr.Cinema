@@ -1,11 +1,11 @@
-import { LoginForm } from "@/components/auth/login-form";
-import type { LoginCredentials } from "@/types/auth";
-import { Alert, Text, View } from "react-native";
-import styles from "./login.styles";
-import { useMutation } from "@tanstack/react-query";
-import { login } from "@/services/auth";
-import { saveToken } from "@/services/token-storage";
-import { useAuthStore } from "@/stores/use-auth-store";
+import { LoginForm } from '@/components/auth/login-form';
+import type { LoginCredentials } from '@/types/auth';
+import { Text, View } from 'react-native';
+import styles from './login.styles';
+import { useMutation } from '@tanstack/react-query';
+import { login } from '@/services/auth';
+import { saveToken } from '@/services/token-storage';
+import { useAuthStore } from '@/stores/use-auth-store';
 
 export function LoginView() {
   const setSession = useAuthStore((state) => state.setSession);
