@@ -1,4 +1,4 @@
-import Ionicons from '@react-native-vector-icons/ionicons';
+import { TabBarIcon } from '@/components/common/navigation/tab-bar-icon/tab-bar-icon';
 import { Tabs } from 'expo-router';
 
 export default function TabLayout() {
@@ -8,25 +8,15 @@ export default function TabLayout() {
         name="home"
         options={{
           title: 'Home',
-          tabBarIcon: ({ focused, color, size }) => (
-            <Ionicons
-              name={focused ? 'home' : 'home-outline'}
-              size={size}
-              color={color}
-            />
-          ),
+          tabBarIcon: (props) => <TabBarIcon iconFocused="home" {...props} />,
         }}
       />
       <Tabs.Screen
         name="cinemas"
         options={{
           title: 'Cinemas',
-          tabBarIcon: ({ focused, color, size }) => (
-            <Ionicons
-              name={focused ? 'location' : 'location-outline'}
-              size={size}
-              color={color}
-            />
+          tabBarIcon: (props) => (
+            <TabBarIcon iconFocused="location" {...props} />
           ),
         }}
       />
@@ -34,12 +24,8 @@ export default function TabLayout() {
         name="upcoming"
         options={{
           title: 'Upcoming',
-          tabBarIcon: ({ focused, color, size }) => (
-            <Ionicons
-              name={focused ? 'calendar-clear' : 'calendar-clear-outline'}
-              size={size}
-              color={color}
-            />
+          tabBarIcon: (props) => (
+            <TabBarIcon iconFocused="calendar" {...props} />
           ),
         }}
       />
@@ -47,26 +33,14 @@ export default function TabLayout() {
         name="watchlist"
         options={{
           title: 'Watchlist',
-          tabBarIcon: ({ focused, color, size }) => (
-            <Ionicons
-              name={focused ? 'heart' : 'heart-outline'}
-              size={size}
-              color={color}
-            />
-          ),
+          tabBarIcon: (props) => <TabBarIcon iconFocused="heart" {...props} />,
         }}
       />
       <Tabs.Screen
         name="tonight"
         options={{
           title: 'Tonight',
-          tabBarIcon: ({ focused, color, size }) => (
-            <Ionicons
-              name={focused ? 'moon' : 'moon-outline'}
-              size={size}
-              color={color}
-            />
-          ),
+          tabBarIcon: (props) => <TabBarIcon iconFocused="moon" {...props} />,
         }}
       />
     </Tabs>
