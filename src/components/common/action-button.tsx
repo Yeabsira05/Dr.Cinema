@@ -1,5 +1,5 @@
-import { Pressable, Text } from "react-native";
-import styles from "./action-button.styles";
+import { Pressable, Text } from 'react-native';
+import styles from './action-button.styles';
 
 type ActionButtonProps = {
   label: string;
