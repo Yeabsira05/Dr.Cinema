@@ -1,8 +1,8 @@
+import { CinemaCard } from '@/components/cinema/cinema-card/cinema-card';
 import { SectionHeader } from '@/components/common/section-header/section-header';
 import type { Cinema } from '@/types/cinema';
 import { groupByFirstLetter } from '@/utils/common/group-by-first-letter';
 import { SectionList } from 'react-native';
-import { CinemaCard } from '../cinema-card/cinema-card';
 
 type CinemaListProps = {
   cinemas: Cinema[];
@@ -15,7 +15,7 @@ export function CinemaList({ cinemas, onPress }: CinemaListProps) {
   return (
     <SectionList
       sections={sections}
-      stickySectionHeadersEnabled // Makes sectionheaders stick on top on iOS
+      stickySectionHeadersEnabled={true} // Makes sectionheaders stick on top
       keyExtractor={(item) => String(item.id)}
       renderItem={({ item }) => (
         <CinemaCard cinema={item} onPress={() => onPress(item)} />
