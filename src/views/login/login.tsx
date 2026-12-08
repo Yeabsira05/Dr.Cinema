@@ -1,11 +1,33 @@
 import { LoginForm } from '@/components/auth/login-form';
 import type { LoginCredentials } from '@/types/auth';
-import { Alert, Text, View } from 'react-native';
+import { Text, View } from 'react-native';
 import styles from './login.styles';
+import { useMutation } from '@tanstack/react-query';
+import { login } from '@/services/auth';
+import { saveToken } from '@/services/token-storage';
+import { useAuthStore } from '@/stores/use-auth-store';
 
 export function LoginView() {
-  function handleLogin(_credentials: LoginCredentials) {
-    Alert.alert('Form valid', 'Ready to connect to the login API.');
+  const setSession = useAuthStore((state) => state.setSession);
+  // Set up the login mutation and track its request state.
+  const loginMutation = useMutation({
+    mutationFn: async (credentials: LoginCredentials) => {
+      // Send the login request and receive the user and the token
+      const result = await login(credentials);
+
+      // Save the token before considering this opearation succesful.
+      await saveToken(result.data.token);
+
+      return result;
+    },
+    onSuccess: (result) => {
+      setSession(result.data.token, result.data.user);
+    },
+  });
+
+  // Run login wiht the supplied credenitlas
+  function handleLogin(credentials: LoginCredentials) {
+    loginMutation.mutate(credentials);
   }
 
   return (
@@ -15,7 +37,14 @@ export function LoginView() {
         Sign in with your kvikmyndir.is account
       </Text>
 
-      <LoginForm onSubmit={handleLogin} />
+      <LoginForm
+        onSubmit={handleLogin}
+        isSubmitting={loginMutation.isPending}
+      />
+
+      {loginMutation.isError && (
+        <Text accessibilityRole="alert">{loginMutation.error.message}</Text>
+      )}
     </View>
   );
 }
