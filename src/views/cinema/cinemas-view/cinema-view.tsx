@@ -2,6 +2,7 @@ import { CinemaList } from '@/components/cinema/cinema-list/cinema-list';
 import { Cinema } from '@/types/cinema';
 
 export function CinemasView() {
+  // Temporary cinema list, should not be used later
   const cinemas: Cinema[] = [
     {
       id: 1,
