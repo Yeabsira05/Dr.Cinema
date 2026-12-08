@@ -1,0 +1,48 @@
+import { TabBarIcon } from '@/components/common/navigation/tab-bar-icon/tab-bar-icon';
+import { Tabs } from 'expo-router';
+
+export default function TabLayout() {
+  return (
+    <Tabs screenOptions={{ tabBarActiveTintColor: 'blue' }}>
+      <Tabs.Screen
+        name="home"
+        options={{
+          title: 'Home',
+          tabBarIcon: (props) => <TabBarIcon iconFocused="home" {...props} />,
+        }}
+      />
+      <Tabs.Screen
+        name="cinemas"
+        options={{
+          title: 'Cinemas',
+          tabBarIcon: (props) => (
+            <TabBarIcon iconFocused="location" {...props} />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="upcoming"
+        options={{
+          title: 'Upcoming',
+          tabBarIcon: (props) => (
+            <TabBarIcon iconFocused="calendar" {...props} />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="watchlist"
+        options={{
+          title: 'Watchlist',
+          tabBarIcon: (props) => <TabBarIcon iconFocused="heart" {...props} />,
+        }}
+      />
+      <Tabs.Screen
+        name="tonight"
+        options={{
+          title: 'Tonight',
+          tabBarIcon: (props) => <TabBarIcon iconFocused="moon" {...props} />,
+        }}
+      />
+    </Tabs>
+  );
+}
