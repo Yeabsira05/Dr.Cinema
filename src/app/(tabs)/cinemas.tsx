@@ -1,11 +1,8 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { CinemasView } from '@/views/cinema/cinemas-view/cinema-view';
+import { StyleSheet } from 'react-native';
 
 export default function Tab() {
-  return (
-    <View style={styles.container}>
-      <Text>Tab [Cinemas]</Text>
-    </View>
-  );
+  return <CinemasView />;
 }
 
 const styles = StyleSheet.create({

@@ -123,5 +123,10 @@ export function CinemasView() {
       googleMap: '',
     },
   ];
-  return <CinemaList cinemas={cinemas} />;
+  return (
+    <CinemaList
+      cinemas={cinemas}
+      onPress={(cinema) => console.log(cinema.name)} // TODO, route to cinema-detail-view when that is ready
+    />
+  );
 }
