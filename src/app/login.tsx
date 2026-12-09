@@ -1,5 +1,5 @@
 import { LoginView } from '@/views/login/login';
 
-export default function Index() {
+export default function Login() {
   return <LoginView />;
 }
