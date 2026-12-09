@@ -6,5 +6,5 @@ export type UpcomingMovie = {
 };
 
 export type UpcomingResponse = {
-  data: UpcomingMovie;
+  data: UpcomingMovie[];
 };
