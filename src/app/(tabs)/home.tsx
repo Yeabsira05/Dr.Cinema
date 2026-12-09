@@ -1,17 +1,12 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { HomeView } from '@/views/home/home-view/home-view';
+import { Tabs } from 'expo-router';
 
 export default function Tab() {
   return (
-    <View style={styles.container}>
-      <Text>Tab [Home]</Text>
-    </View>
+    <>
+      {/* Hide the default "Home" header; HomeView draws its own "Today" title */}
+      <Tabs.Screen options={{ headerShown: false }} />
+      <HomeView />
+    </>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-});
