@@ -1,17 +1,5 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { UpcomingView } from '@/views/upcoming/upcoming-view';
 
-export default function Tab() {
-  return (
-    <View style={styles.container}>
-      <Text>Tab [Upcoming]</Text>
-    </View>
-  );
+export default function UpcomingScreen() {
+  return <UpcomingView />;
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-});
