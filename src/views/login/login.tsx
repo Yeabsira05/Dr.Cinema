@@ -4,7 +4,7 @@ import { Text, View } from 'react-native';
 import styles from './login.styles';
 import { useMutation } from '@tanstack/react-query';
 import { login } from '@/services/auth';
-import { saveToken } from '@/services/token-storage';
+import { saveStoredSession } from '@/services/token-storage';
 import { useAuthStore } from '@/stores/use-auth-store';
 
 export function LoginView() {
@@ -16,7 +16,10 @@ export function LoginView() {
       const result = await login(credentials);
 
       // Save the token before considering this opearation succesful.
-      await saveToken(result.data.token);
+      await saveStoredSession({
+        token: result.data.token,
+        userId: result.data.user.id,
+      });
 
       return result;
     },
