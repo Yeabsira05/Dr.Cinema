@@ -1,18 +1,16 @@
 import { CinemaList } from '@/components/cinema/cinema-list/cinema-list';
 import { ErrorState } from '@/components/common/error-state/error-state';
+import { LoadingState } from '@/components/common/loading-state/loading-state';
 import { useCinemas } from '@/hooks/queries/useCinemas';
-import { ActivityIndicator } from 'react-native';
 
 export function CinemasView() {
   const { data, isPending, isError, refetch, isRefetching } = useCinemas();
 
   if (isPending) {
-    // TODO should be some loading component, telling user what is being loaded
-    return <ActivityIndicator />;
+    return <LoadingState message="Loading cinemas…" />;
   }
   if (isError) {
     return (
-      // TODO, should probably be some component
       <ErrorState
         message="Unable to fetch cinemas"
         onRetry={() => refetch()}
