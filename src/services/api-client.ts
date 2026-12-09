@@ -2,6 +2,8 @@ import { useAuthStore } from '@/stores/use-auth-store';
 
 const API_URL = 'https://kvikmyndir.is/api/v2';
 
+// TODO, add query parameter handling example ?type=wannasee when needed or annoying to type them manually
+
 type HttpMethod = 'GET' | 'POST' | 'PUT';
 
 export class ApiError extends Error {
