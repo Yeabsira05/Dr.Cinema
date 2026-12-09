@@ -1,5 +1,5 @@
 import { CinemaList } from '@/components/cinema/cinema-list/cinema-list';
-import { useCinemas } from '@/hooks/queries/useCinema';
+import { useCinemas } from '@/hooks/queries/useCinemas';
 import { MOCK_CINEMAS } from '@/mocks/cinemas.mock';
 
 export function CinemasView() {

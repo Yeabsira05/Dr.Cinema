@@ -1,16 +1,14 @@
 import type { ApiResponse } from '@/types/api/common';
 import type { ApiTheater } from '@/types/api/theater';
 import type { Cinema } from '@/types/cinema';
+import { htmlToPlainText } from '@/utils/common/html-to-plain-text';
 import { toWebsiteUrl } from '@/utils/common/to-website-url';
 import { apiClient } from './api-client';
 
-function toCinema(theater: ApiTheater) {
-  // Need to fix website, description
-  let fixedWebsite = toWebsiteUrl(theater.website);
-  let fixedDescription = theater.description;
-  if (fixedDescription !== null && fixedDescription !== '') {
-    fixedDescription = fixedDescription.replace('<br>', '');
-  }
+function toCinema(theater: ApiTheater): Cinema {
+  const fixedWebsite = toWebsiteUrl(theater.website);
+  const fixedDescription = htmlToPlainText(theater.description);
+
   const cinema: Cinema = {
     id: theater.id,
     name: theater.name,
