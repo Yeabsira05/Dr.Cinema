@@ -1,3 +1,4 @@
+import { EmptyState } from '@/components/common/empty-state/empty-state';
 import { SectionHeader } from '@/components/common/section-header/section-header';
 import {
   DEFAULT_FILTERS,
@@ -90,6 +91,7 @@ export function HomeView() {
 
       {/* ---- The list of cinemas and movies ---- */}
       <SectionList
+        contentContainerStyle={{ flexGrow: 1 }}
         sections={sections}
         stickySectionHeadersEnabled={true}
         keyExtractor={(item, index) => `${item.movie.id}-${index}`}
@@ -99,8 +101,11 @@ export function HomeView() {
         renderItem={({ item }) => (
           <MovieRow movie={item.movie} times={item.times} />
         )}
-        ListEmptyComponent={<Text style={styles.empty}>No movies match.</Text>}
+        ListEmptyComponent={
+          <EmptyState message="No movies match your filters" />
+        }
       />
     </SafeAreaView>
   );
+  //<Text style={styles.empty}>No movies match.</Text>}
 }
