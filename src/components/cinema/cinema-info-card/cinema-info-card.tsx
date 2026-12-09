@@ -1,30 +1,41 @@
-import { InfoCard } from '@/components/common/info-card/info-card';
-import { Cinema } from '@/types/cinema';
-import { View } from 'react-native';
+import { InfoRow } from '@/components/common/info-row/info-row';
+import type { Cinema } from '@/types/cinema';
+import { Linking, View } from 'react-native';
+import styles from './cinema-info-card.styles';
 
-type CinemaDetailCardProps = {
+type CinemaInfoCardProps = {
   cinema: Cinema;
-  onPress?: () => void;
 };
 
-export function CinemaInfoCard({ cinema }: CinemaDetailCardProps) {
-  // location, address
-  // phone, phone
-  // link?, website
+// "Smáralind, 201 Kópavogur" — the spec asks for the address including the city
+function formatAddress(cinema: Cinema): string | null {
+  const parts = [cinema.address, cinema.city].filter(
+    (part): part is string => !!part,
+  );
+  return parts.length > 0 ? parts.join(', ') : null;
+}
+
+export function CinemaInfoCard({ cinema }: CinemaInfoCardProps) {
+  const { phone, website } = cinema;
 
   return (
-    <View>
-      <InfoCard
-        icon="location"
-        info={cinema.address ?? 'No address available'}
+    <View style={styles.card}>
+      <InfoRow
+        icon="location-outline"
+        value={formatAddress(cinema)}
+        fallback="No address available"
       />
-      <InfoCard
-        icon="call"
-        info={cinema.phone ?? 'No phone number available'}
+      <InfoRow
+        icon="call-outline"
+        value={phone}
+        fallback="No phone number available"
+        onPress={phone ? () => Linking.openURL(`tel:${phone}`) : undefined}
       />
-      <InfoCard
+      <InfoRow
         icon="globe-outline"
-        info={cinema.website ?? 'No website available'}
+        value={website}
+        fallback="No website available"
+        onPress={website ? () => Linking.openURL(website) : undefined}
       />
     </View>
   );
