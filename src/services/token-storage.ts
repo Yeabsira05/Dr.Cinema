@@ -5,7 +5,7 @@ import type { StoredSession } from '@/types/auth';
 // values, such as a login token , between app launches
 
 // one protected storage entry containing both session values
-const SESSION_KEY = 'dr-cinem-token';
+const SESSION_KEY = 'dr-cinema-token';
 
 // Save the token and user ID together as JSON text.
 export async function saveStoredSession(session: StoredSession): Promise<void> {
@@ -23,10 +23,6 @@ export async function loadStoredSession(): Promise<StoredSession | null> {
 
   if (typeof data !== 'object' || data === null) {
     throw new Error('Saved session must be an object.');
-  }
-
-  if (data === null) {
-    throw new Error('Saved session is missing a token.');
   }
 
   if (!('token' in data)) {
