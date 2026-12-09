@@ -1,4 +1,5 @@
 import { CinemaCard } from '@/components/cinema/cinema-card/cinema-card';
+import { EmptyState } from '@/components/common/empty-state/empty-state';
 import { SectionHeader } from '@/components/common/section-header/section-header';
 import type { Cinema } from '@/types/cinema';
 import { groupByFirstLetter } from '@/utils/common/group-by-first-letter';
@@ -14,7 +15,14 @@ export function CinemaList({ cinemas, onPress }: CinemaListProps) {
 
   return (
     <SectionList
+      contentContainerStyle={{ flexGrow: 1 }}
       sections={sections}
+      ListEmptyComponent={
+        <EmptyState
+          message="Seems that there are no cinemas"
+          icon="location-outline"
+        />
+      }
       stickySectionHeadersEnabled={true} // Makes sectionheaders stick on top
       keyExtractor={(item) => String(item.id)}
       renderItem={({ item }) => (

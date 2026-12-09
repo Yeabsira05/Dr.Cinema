@@ -1,5 +1,6 @@
-import { FlatList, Text } from 'react-native';
+import { EmptyState } from '@/components/common/empty-state/empty-state';
 import type { UpcomingMovie } from '@/types/upcoming';
+import { FlatList } from 'react-native';
 import { UpcomingMovieCard } from '../upcoming-movie-card/upcoming-movie-card';
 
 type UpcomingMovieListProps = {
@@ -13,12 +14,13 @@ export function UpcomingMovieList({
 }: UpcomingMovieListProps) {
   return (
     <FlatList
+      contentContainerStyle={{ flexGrow: 1 }}
       data={movies}
       keyExtractor={(movie) => String(movie.id)}
       renderItem={({ item }) => (
         <UpcomingMovieCard movie={item} onPress={onOpenMovie} />
       )}
-      ListEmptyComponent={<Text>No upcoming movies available.</Text>}
+      ListEmptyComponent={<EmptyState message="No upcoming movies yet" />}
     />
   );
 }
