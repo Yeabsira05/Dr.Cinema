@@ -19,7 +19,7 @@ export function CinemasView() {
   }
   return (
     <CinemaList
-      cinemas={data}
+      cinemas={[]}
       onPress={(cinema) => console.log(cinema.name)} // TODO, route to cinema-detail-view when that is ready
     />
   );
