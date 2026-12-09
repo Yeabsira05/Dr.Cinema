@@ -15,3 +15,21 @@ export type LoginResponse = {
     token: string;
   };
 };
+
+export type StoredSession = {
+  token: string;
+  userId: number;
+};
+
+export type SessionResponse =
+  | {
+      data: {
+        valid: true;
+        user: User;
+      };
+    }
+  | {
+      data: {
+        valid: false;
+      };
+    };
