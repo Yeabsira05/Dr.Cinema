@@ -15,9 +15,13 @@ export function CinemaList({ cinemas, onPress }: CinemaListProps) {
 
   return (
     <SectionList
+      contentContainerStyle={{ flexGrow: 1 }}
       sections={sections}
       ListEmptyComponent={
-        <EmptyState message="Seems that there are no cinemas" />
+        <EmptyState
+          message="Seems that there are no cinemas"
+          icon="location-outline"
+        />
       }
       stickySectionHeadersEnabled={true} // Makes sectionheaders stick on top
       keyExtractor={(item) => String(item.id)}
