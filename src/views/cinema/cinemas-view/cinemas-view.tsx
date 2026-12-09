@@ -1,7 +1,10 @@
 import { CinemaList } from '@/components/cinema/cinema-list/cinema-list';
+import { useCinemas } from '@/hooks/queries/useCinema';
 import { MOCK_CINEMAS } from '@/mocks/cinemas.mock';
 
 export function CinemasView() {
+  const { data, isPending, isError, refetch } = useCinemas();
+
   return (
     <CinemaList
       cinemas={MOCK_CINEMAS} // TODO: replace with useCinemas()
