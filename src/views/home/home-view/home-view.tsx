@@ -12,6 +12,7 @@ import { useState } from 'react';
 import { Pressable, SectionList, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import styles from './home-view.styles';
+import { router } from 'expo-router';
 
 // the list is made of "sections": one per cinema, each with a list of movies
 type Item = { movie: Movie; times: string[] };
@@ -99,7 +100,16 @@ export function HomeView() {
           <SectionHeader title={section.title} />
         )}
         renderItem={({ item }) => (
-          <MovieRow movie={item.movie} times={item.times} />
+          <MovieRow
+            movie={item.movie}
+            times={item.times}
+            onPress={() =>
+              router.push({
+                pathname: '/movies/[id]',
+                params: { id: String(item.movie.id) },
+              })
+            }
+          />
         )}
         ListEmptyComponent={
           <EmptyState message="No movies match your filters" />

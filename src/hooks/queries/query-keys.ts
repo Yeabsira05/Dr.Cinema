@@ -4,4 +4,5 @@ export const queryKeys = {
   cinemas: ['cinemas'] as const,
   upcoming: ['upcoming'] as const,
   movie: (movieId: number) => ['movie', movieId] as const,
+  sessionStartup: ['session-startup'] as const,
 };
