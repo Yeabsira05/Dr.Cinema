@@ -1,6 +1,5 @@
 import { saveMyServices } from '@/services/streaming';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { queryKeys } from './query-keys';
 
 // Saves the user's services, then refreshes everything that depends on them
 export function useSaveServices() {
