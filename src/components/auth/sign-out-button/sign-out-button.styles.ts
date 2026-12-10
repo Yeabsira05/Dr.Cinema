@@ -1,6 +1,6 @@
 import { StyleSheet } from 'react-native';
 
-export const ICON_SIZE = 26;
+export const ICON_SIZE = 34;
 export const ICON_COLOR = '#4b5563';
 
 export default StyleSheet.create({
