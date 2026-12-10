@@ -30,6 +30,9 @@ export function useUpdateWatchlist() {
         queryClient.invalidateQueries({
           queryKey: queryKeys.movieStatus(userId, movieId),
         }),
+        queryClient.invalidateQueries({
+          queryKey: ['me', 'streaming'],
+        }),
       ]);
     },
   });

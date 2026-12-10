@@ -1,17 +1,5 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { WatchlistView } from '@/views/watchlist/watchlist-view';
 
-export default function Tab() {
-  return (
-    <View style={styles.container}>
-      <Text>Tab [Watchlist]</Text>
-    </View>
-  );
+export default function WatchlistScreen() {
+  return <WatchlistView />;
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-});
