@@ -2,6 +2,7 @@ import { CinemaList } from '@/components/cinema/cinema-list/cinema-list';
 import { ErrorState } from '@/components/common/error-state/error-state';
 import { LoadingState } from '@/components/common/loading-state/loading-state';
 import { useCinemas } from '@/hooks/queries/useCinemas';
+import { router } from 'expo-router';
 
 export function CinemasView() {
   const { data, isPending, isError, refetch, isRefetching } = useCinemas();
@@ -21,7 +22,12 @@ export function CinemasView() {
   return (
     <CinemaList
       cinemas={data}
-      onPress={(cinema) => console.log(cinema.name)} // TODO, route to cinema-detail-view when that is ready
+      onPress={(cinema) => {
+        router.push({
+          pathname: '/cinemas/[id]',
+          params: { id: String(cinema.id) },
+        });
+      }}
     />
   );
 }

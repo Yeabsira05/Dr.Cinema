@@ -32,6 +32,8 @@ function AppNavigator() {
     <Stack>
       <Stack.Protected guard={isSignedIn}>
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+        <Stack.Screen name="cinemas/[id]" options={{ title: 'Cinema' }} />
+        <Stack.Screen name="movies/[id]" />
       </Stack.Protected>
 
       <Stack.Protected guard={!isSignedIn}>
