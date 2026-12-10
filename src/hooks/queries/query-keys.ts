@@ -6,4 +6,7 @@ export const queryKeys = {
   showtimes: ['showtimes'] as const,
   movie: (movieId: number) => ['movie', movieId] as const,
   sessionStartup: ['session-startup'] as const,
+  watchlist: (userId: number | null) => ['watchlist', userId] as const,
+  movieStatus: (userId: number | null, movieId: number) =>
+    ['movie-status', userId, movieId] as const,
 };

@@ -1,44 +1,51 @@
-import { Text, View } from 'react-native';
 import { useMovie } from '@/hooks/queries/useMovie';
+import { MovieInfo } from '@/components/movie/movie-info/movie-info';
+import { ScrollView } from 'react-native';
+import { LoadingState } from '@/components/common/loading-state/loading-state';
+import { ErrorState } from '@/components/common/error-state/error-state';
+import { EmptyState } from '@/components/common/empty-state/empty-state';
+import { MovieTrailer } from '@/components/movie-trailer/movie-trailer';
+import { MovieShowtimes } from '@/components/movie/movie-showtimes/movie-showtimes';
 
 type MovieDetailViewProps = {
   movieId: number;
+  cinemaId?: number;
 };
 
-export function MovieDetailView({ movieId }: MovieDetailViewProps) {
-  const { data: movie, isPending, isError, error, refetch } = useMovie(movieId);
+export function MovieDetailView({ movieId, cinemaId }: MovieDetailViewProps) {
+  const {
+    data: movie,
+    isPending,
+    isError,
+    refetch,
+    isRefetching,
+  } = useMovie(movieId);
 
   if (isPending) {
-    return <Text>Loading movie...</Text>;
+    return <LoadingState message="Loading movie..." />;
   }
 
   if (isError) {
     return (
-      <View>
-        <Text accessibilityRole="alert">{error.message}</Text>
-        <Text accessibilityRole="button" onPress={() => void refetch()}>
-          Try again
-        </Text>
-      </View>
+      <ErrorState
+        message="Could not load the movie."
+        onRetry={() => void refetch()}
+        isRetrying={isRefetching}
+      />
     );
   }
 
   if (!movie) {
-    return <Text>Movie not found.</Text>;
+    return <EmptyState message="Movie not found." />;
   }
-
   return (
-    <View style={{ flex: 1, padding: 16 }}>
-      <Text>{movie.title}</Text>
-
-      <Text>Release date: {movie.premiere_is || 'Not announced'}</Text>
-
-      <Text>
-        Duration:{' '}
-        {movie.runtime == null ? 'Unknown' : `${movie.runtime} minutes`}
-      </Text>
-
-      <Text>{movie.plot || 'No description available.'}</Text>
-    </View>
+    <ScrollView
+      style={{ flex: 1, backgroundColor: 'white' }}
+      contentContainerStyle={{ padding: 16, paddingBottom: 32 }}
+    >
+      <MovieInfo movie={movie} />
+      <MovieTrailer key={movie.id} trailers={movie.trailers} />
+      <MovieShowtimes movieId={movieId} cinemaId={cinemaId} />
+    </ScrollView>
   );
 }
