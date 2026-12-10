@@ -1,12 +1,23 @@
 import { Dropdown } from '@/components/common/dropdown/dropdown';
+import { useFilterStore } from '@/stores/use-filter-store';
 import type { MovieFilters } from '@/types/movie';
 import { useState } from 'react';
 import { Pressable, Text, TextInput, View } from 'react-native';
 import styles from './filter-panel.styles';
 
-// the choices shown in the dropdowns
-const AGE_RATING_OPTIONS = ['All ratings', 'L', '7', '12', '16', '18'];
+// Age rating choices: the label shown, and the rating it filters on.
+// These are the ratings kvikmyndir.is uses ("Öllum leyfð" = L).
+const AGE_RATING_OPTIONS: { label: string; value: number | null }[] = [
+  { label: 'All ratings', value: null },
+  { label: 'L', value: 0 },
+  { label: '6', value: 6 },
+  { label: '12', value: 12 },
+  { label: '14', value: 14 },
+  { label: '16', value: 16 },
+];
+
 const TIME_OPTIONS = [
+  '00:00',
   '12:00',
   '13:00',
   '14:00',
@@ -22,36 +33,50 @@ const TIME_OPTIONS = [
   '23:59',
 ];
 
-// what the filters are before the user changes anything (= show everything)
-export const DEFAULT_FILTERS: MovieFilters = {
-  imdbMin: 0,
-  rtMin: 0,
-  from: '12:00',
-  to: '23:59',
-  ageRating: 'All ratings',
-};
+function ageLabel(value: number | null): string {
+  return (
+    AGE_RATING_OPTIONS.find((option) => option.value === value)?.label ??
+    'All ratings'
+  );
+}
+
+function ageValue(label: string): number | null {
+  return (
+    AGE_RATING_OPTIONS.find((option) => option.label === label)?.value ?? null
+  );
+}
+
+// A number box shows nothing for 0 (= no minimum)
+function toInput(value: number): string {
+  return value > 0 ? String(value) : '';
+}
 
 type FilterPanelProps = {
-  // called when "Apply" is pressed
-  onApply: (filters: MovieFilters) => void;
+  // called after "Apply" saved the filters, e.g. to close the panel
+  onApplied?: () => void;
 };
 
-export function FilterPanel({ onApply }: FilterPanelProps) {
-  // every box in the panel remembers its own value
-  const [imdbMin, setImdbMin] = useState('');
-  const [rtMin, setRtMin] = useState('');
-  const [from, setFrom] = useState(DEFAULT_FILTERS.from);
-  const [to, setTo] = useState(DEFAULT_FILTERS.to);
-  const [ageRating, setAgeRating] = useState(DEFAULT_FILTERS.ageRating);
+export function FilterPanel({ onApplied }: FilterPanelProps) {
+  const filters = useFilterStore((state) => state.filters);
+  const setFilters = useFilterStore((state) => state.setFilters);
+
+  // The boxes start from the filters in use, so reopening shows them
+  const [imdbMin, setImdbMin] = useState(toInput(filters.imdbMin));
+  const [rtMin, setRtMin] = useState(toInput(filters.rtMin));
+  const [from, setFrom] = useState(filters.from);
+  const [to, setTo] = useState(filters.to);
+  const [ageRating, setAgeRating] = useState(ageLabel(filters.ageRating));
 
   function handleApply() {
-    onApply({
-      imdbMin: Number(imdbMin) || 0, // text -> number (empty box -> 0)
+    const next: MovieFilters = {
+      imdbMin: Number(imdbMin.replace(',', '.')) || 0, // empty box -> 0
       rtMin: Number(rtMin) || 0,
       from,
       to,
-      ageRating,
-    });
+      ageRating: ageValue(ageRating),
+    };
+    setFilters(next);
+    onApplied?.();
   }
 
   return (
@@ -95,7 +120,7 @@ export function FilterPanel({ onApply }: FilterPanelProps) {
           <Text style={styles.label}>Age rating</Text>
           <Dropdown
             value={ageRating}
-            options={AGE_RATING_OPTIONS}
+            options={AGE_RATING_OPTIONS.map((option) => option.label)}
             onChange={setAgeRating}
           />
         </View>

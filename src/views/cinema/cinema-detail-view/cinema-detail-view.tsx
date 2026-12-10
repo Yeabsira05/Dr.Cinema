@@ -3,9 +3,12 @@ import { EmptyState } from '@/components/common/empty-state/empty-state';
 import { ErrorState } from '@/components/common/error-state/error-state';
 import { LoadingState } from '@/components/common/loading-state/loading-state';
 import { SectionHeader } from '@/components/common/section-header/section-header';
+import { MovieRow } from '@/components/movie/movie-row/movie-row';
 import { useCinema } from '@/hooks/queries/useCinemas';
-import { Stack } from 'expo-router';
-import { View } from 'react-native';
+import { useShowtimes } from '@/hooks/queries/useShowtimes';
+import { groupByCinema } from '@/utils/movie/group-by-cinema';
+import { Stack, router } from 'expo-router';
+import { FlatList, View } from 'react-native';
 import styles from './cinema-detail-view.styles';
 
 type CinemaDetailViewProps = {
@@ -13,32 +16,80 @@ type CinemaDetailViewProps = {
 };
 
 export function CinemaDetailView({ cinemaId }: CinemaDetailViewProps) {
+  // TODO, if either cinema or showtimes fail, entire page is unuseable,
+  // Instead just display refetch or something in respective components
+  // eg instead of flatlist, display refetch th
+
   const {
     data: cinema,
-    isPending,
-    isError,
-    refetch,
-    isRefetching,
+    isPending: isCinemaPending,
+    isError: isCinemaError,
+    refetch: refetchCinema,
+    isRefetching: isRefetchingCinema,
   } = useCinema(cinemaId);
 
-  if (isPending) return <LoadingState message="Loading please wait" />;
+  const {
+    data: showtimes,
+    isPending: isShowtimesPending,
+    isError: isShowtimesError,
+    refetch: refetchShowtimes,
+    isRefetching: isRefetchingShowtimes,
+  } = useShowtimes();
 
-  if (isError)
+  if (isCinemaPending || isShowtimesPending)
+    return <LoadingState message="Loading please wait" />;
+
+  if (isCinemaError)
     return (
       <ErrorState
         message="Failed to get the cinema"
-        onRetry={refetch}
-        isRetrying={isRefetching}
+        onRetry={refetchCinema}
+        isRetrying={isRefetchingCinema}
       />
     );
+
+  if (isShowtimesError)
+    return (
+      <ErrorState
+        message="Failed to get the movie showtimes"
+        onRetry={refetchShowtimes}
+        isRetrying={isRefetchingShowtimes}
+      />
+    );
+
   if (!cinema) return <EmptyState message="Cinema not found" />;
+
+  const moviesAtThisCinema =
+    groupByCinema(showtimes).find((section) => section.cinemaId === cinemaId)
+      ?.data ?? [];
 
   return (
     <View style={styles.screen}>
       <Stack.Screen options={{ title: cinema.name }} />
       <CinemaInfoCard cinema={cinema} />
       <SectionHeader title="Today" />
-      {/* TODO: today's movies and showtimes (needs /showtimes) */}
+      <FlatList
+        data={moviesAtThisCinema}
+        keyExtractor={(item) => String(item.movie.id)}
+        renderItem={({ item }) => (
+          <MovieRow
+            movie={item.movie}
+            screenings={item.screenings}
+            onPress={() =>
+              router.push({
+                pathname: '/movies/[id]',
+                params: {
+                  id: String(item.movie.id),
+                  cinemaId: String(cinemaId),
+                },
+              })
+            }
+          />
+        )}
+        ListEmptyComponent={
+          <EmptyState message="No screenings today" icon="film-outline" />
+        }
+      />
     </View>
   );
 }
