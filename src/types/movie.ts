@@ -43,3 +43,15 @@ export type CinemaShowtimes = {
 export type ShowtimeMovie = MovieSummary & {
   showtimes: CinemaShowtimes[];
 };
+
+// Everything the movie screen shows (from /movies/{id}?expand=cast,trailer)
+export type MovieDetail = MovieSummary & {
+  plot: string | null;
+  tagline: string | null;
+  language: string | null;
+  releaseDate: string | null; // "YYYY-MM-DD"
+  directors: string[];
+  cast: string[];
+  trailerYoutubeId: string | null; // first YouTube trailer, null = none
+  kvikmyndirUrl: string; // the movie's page on kvikmyndir.is
+};

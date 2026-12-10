@@ -82,6 +82,17 @@ export default StyleSheet.create({
     color: '#374151',
   },
 
+  tagline: {
+    fontSize: 14,
+    fontStyle: 'italic',
+    color: '#6b7280',
+  },
+
+  credit: {
+    fontSize: 12,
+    color: '#9ca3af',
+  },
+
   label: {
     fontWeight: '700',
     color: '#111827',

@@ -27,7 +27,6 @@ export default function MovieDetailScreen() {
     <>
       <Stack.Screen
         options={{
-          title: 'Movie details',
           headerTransparent: false,
           headerStyle: {
             backgroundColor: 'white',

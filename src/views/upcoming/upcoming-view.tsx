@@ -1,11 +1,13 @@
-import { Text, View } from 'react-native';
 import { router } from 'expo-router';
+import { ErrorState } from '@/components/common/error-state/error-state';
+import { LoadingState } from '@/components/common/loading-state/loading-state';
 import { UpcomingMovieList } from '@/components/upcoming/upcoming-movie-list/upcoming-movie-list';
 import { useUpcomingMovies } from '@/hooks/queries/useUpcomingMovies';
 import { sortUpcomingMovies } from '@/utils/upcoming/sort-upcoming-movies';
 
 export function UpcomingView() {
-  const { data, isPending, isError, error, refetch } = useUpcomingMovies();
+  const { data, isPending, isError, refetch, isRefetching } =
+    useUpcomingMovies();
 
   function handleOpenMovie(movieId: number) {
     router.push({
@@ -15,18 +17,16 @@ export function UpcomingView() {
   }
 
   if (isPending) {
-    return <Text>Loading upcoming movies...</Text>;
+    return <LoadingState message="Loading upcoming movies…" />;
   }
 
   if (isError) {
     return (
-      <View>
-        <Text accessibilityRole="alert">{error.message}</Text>
-
-        <Text accessibilityRole="button" onPress={() => void refetch()}>
-          Try again
-        </Text>
-      </View>
+      <ErrorState
+        message="Could not load upcoming movies"
+        onRetry={() => refetch()}
+        isRetrying={isRefetching}
+      />
     );
   }
 
