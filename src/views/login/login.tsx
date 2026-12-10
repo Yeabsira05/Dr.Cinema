@@ -1,4 +1,4 @@
-import { LoginForm } from '@/components/auth/login-form';
+import { LoginForm } from '@/components/auth/login-form/login-form';
 import type { LoginCredentials } from '@/types/auth';
 import { Text, View } from 'react-native';
 import styles from './login.styles';

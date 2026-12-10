@@ -15,7 +15,16 @@ export function useRestoreSession() {
     queryKey: queryKeys.sessionStartup,
 
     queryFn: async () => {
-      const savedSession = await loadStoredSession();
+      let savedSession;
+      try {
+        savedSession = await loadStoredSession();
+      } catch {
+        // The saved session is corrupt or in an old format. Treat it as no
+        // session (delete it) instead of failing, or the user would be stuck
+        // on the error screen with no way to reach the login screen.
+        await deleteStoredSession();
+        savedSession = null;
+      }
 
       if (savedSession === null) {
         clearSession();

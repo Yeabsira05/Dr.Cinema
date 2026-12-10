@@ -1,3 +1,4 @@
+import { SignOutButton } from '@/components/auth/sign-out-button/sign-out-button';
 import { EmptyState } from '@/components/common/empty-state/empty-state';
 import { ErrorState } from '@/components/common/error-state/error-state';
 import { LoadingState } from '@/components/common/loading-state/loading-state';
@@ -89,7 +90,10 @@ export function HomeView() {
     <SafeAreaView style={styles.screen} edges={['top']}>
       {/* ---- Top part: title, search, filters ---- */}
       <View style={styles.top}>
-        <Text style={styles.heading}>Today</Text>
+        <View style={styles.headingRow}>
+          <Text style={styles.heading}>Today</Text>
+          <SignOutButton />
+        </View>
 
         <View style={styles.searchRow}>
           <View style={styles.searchBox}>

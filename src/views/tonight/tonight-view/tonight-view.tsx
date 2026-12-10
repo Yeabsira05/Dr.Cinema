@@ -34,7 +34,8 @@ export function TonightView() {
 
   const movies = useMemo(() => {
     const durations = new Map(
-      (watchlist.data ?? []).map((item) => [item.id, item.duration]),
+      // runtime 0 from the API means unknown, not zero minutes
+      (watchlist.data ?? []).map((item) => [item.id, item.duration || null]),
     );
     return filterStreamingMovies(streaming.data ?? [], durations, filters);
   }, [streaming.data, watchlist.data, filters]);

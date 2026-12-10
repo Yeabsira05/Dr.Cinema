@@ -1,30 +1,45 @@
-import type {
-  ApiWatchlistItem,
-  ApiWatchlistResponse,
-} from '@/types/api/watchlist';
-import type { WatchlistItem } from '@/types/watchlist';
-import { htmlToPlainText } from '@/utils/common/html-to-plain-text';
-import { cleanTitle } from '@/utils/movie/clean-title';
-import { parseImdbRating } from '@/utils/movie/parse-imdb-rating';
-import { apiClient } from './api-client';
+import { apiClient } from '@/services/api-client';
+import type { ApiResponse } from '@/types/api/common';
+import type { ApiMovieStatus, ApiWatchlistMovie } from '@/types/api/watchlist';
+import type { MovieSummary } from '@/types/movie';
 
-function toWatchlistItem(item: ApiWatchlistItem): WatchlistItem {
-  return {
-    id: item.id,
-    title: cleanTitle(item.title),
-    year: item.year || null,
-    poster: item.poster || null,
-    plot: htmlToPlainText(item.plot),
-    duration: item.runtime > 0 ? item.runtime : null,
-    imdbRating: parseImdbRating(item.imdb_rating),
-    isSeries: item.tv_show === 1,
-  };
-}
-
-// The signed-in user's watchlist ("Langar að sjá")
-export async function getWatchlist(): Promise<WatchlistItem[]> {
-  const response = await apiClient.get<ApiWatchlistResponse>(
+// Get the signed-in user's saved movies.
+export async function getWatchlist(): Promise<MovieSummary[]> {
+  const response = await apiClient.get<ApiResponse<ApiWatchlistMovie[]>>(
     '/me/list?type=wannasee',
   );
-  return response.data.map(toWatchlistItem);
+
+  // Convert API movies into the shared shape used by MovieRow.
+  return response.data.map((movie) => ({
+    id: movie.id,
+    title: movie.title,
+    year: movie.year,
+    poster: movie.poster,
+    duration: movie.runtime,
+    ageRating: null,
+    genres: [],
+    imdbRating: null,
+    rtRating: null,
+  }));
+}
+
+// Check whether a particular movie is saved.
+export async function getMovieStatus(movieId: number): Promise<ApiMovieStatus> {
+  const response = await apiClient.get<ApiResponse<ApiMovieStatus>>(
+    `/me/movies/${movieId}/status`,
+  );
+
+  return response.data;
+}
+
+// Add or remove a movie from the signed-in user's watchlist.
+export async function updateWatchlist(
+  movieId: number,
+  shouldAdd: boolean,
+): Promise<void> {
+  await apiClient.post<unknown>('/me/list', {
+    movie: movieId,
+    list: 'wannasee',
+    type: shouldAdd ? 1 : 0,
+  });
 }

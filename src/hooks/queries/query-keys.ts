@@ -9,7 +9,9 @@ export const queryKeys = {
   providers: ['providers'] as const,
   // Personal data lives under 'me', so it can be refreshed together
   myServices: ['me', 'services'] as const,
-  watchlist: ['me', 'watchlist'] as const,
   streaming: (serviceIds: string[]) =>
     ['me', 'streaming', [...serviceIds].sort().join(',')] as const,
+  watchlist: (userId: number | null) => ['watchlist', userId] as const,
+  movieStatus: (userId: number | null, movieId: number) =>
+    ['movie-status', userId, movieId] as const,
 };

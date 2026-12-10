@@ -1,20 +1,14 @@
-import type { ApiResponse } from './common';
-
-// An item from GET /me/list?type=wannasee ("Langar að sjá")
-export type ApiWatchlistItem = {
+export type ApiWatchlistMovie = {
   id: number;
   title: string;
-  alternativeTitles: string | null;
   year: number | null;
   poster: string | null;
-  plot: string | null; // may contain HTML entities (&mdash; …)
-  imdb: string;
-  imdb_rating: string | null;
-  runtime: number; // minutes, 0 = unknown
-  tv_show: number; // 1 = series
-  is_icelandic: number;
+  plot: string | null;
+  runtime: number | null;
 };
 
-export type ApiWatchlistResponse = ApiResponse<ApiWatchlistItem[]> & {
-  meta: { type: string; count: number };
+export type ApiMovieStatus = {
+  movie_id: number;
+  wannasee: 0 | 1;
+  seen: 0 | 1;
 };
