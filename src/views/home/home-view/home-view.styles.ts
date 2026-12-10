@@ -3,6 +3,11 @@ import { StyleSheet } from 'react-native';
 export default StyleSheet.create({
   screen: { flex: 1, backgroundColor: '#fff' },
   top: { paddingHorizontal: 16, paddingBottom: 12, gap: 12 },
+  headingRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
   heading: { fontSize: 32, fontWeight: '800' },
   searchRow: { flexDirection: 'row', gap: 12 },
   searchBox: {
