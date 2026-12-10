@@ -7,10 +7,21 @@ import styles, { ICON_COLOR, ICON_SIZE } from './sign-out-button.styles';
 export function SignOutButton() {
   const signOut = useSignOut();
 
+  async function handleSignOut() {
+    const savedSessionDeleted = await signOut();
+
+    if (!savedSessionDeleted) {
+      Alert.alert(
+        'Signed out',
+        "Your saved login couldn't be removed from this device, so you may be signed in again the next time the app starts.",
+      );
+    }
+  }
+
   function confirmSignOut() {
     Alert.alert('Sign out?', 'You will need to sign in again to continue.', [
       { text: 'Cancel', style: 'cancel' },
-      { text: 'Sign out', style: 'destructive', onPress: () => signOut() },
+      { text: 'Sign out', style: 'destructive', onPress: handleSignOut },
     ]);
   }
 
