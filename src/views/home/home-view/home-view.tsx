@@ -1,61 +1,89 @@
 import { EmptyState } from '@/components/common/empty-state/empty-state';
+import { ErrorState } from '@/components/common/error-state/error-state';
+import { LoadingState } from '@/components/common/loading-state/loading-state';
 import { SectionHeader } from '@/components/common/section-header/section-header';
-import {
-  DEFAULT_FILTERS,
-  FilterPanel,
-} from '@/components/home/filter-panel/filter-panel';
+import { FilterPanel } from '@/components/home/filter-panel/filter-panel';
 import { MovieRow } from '@/components/movie/movie-row/movie-row';
-import { MOCK_MOVIES, MOCK_SHOWINGS } from '@/mocks/movies.mock';
-import type { Movie, MovieFilters } from '@/types/movie';
+import { useCinemas } from '@/hooks/queries/useCinemas';
+import { useShowtimes } from '@/hooks/queries/useShowtimes';
+import { useFilterStore } from '@/stores/use-filter-store';
+import { filterShowtimeMovies } from '@/utils/movie/filter-showtime-movies';
+import { groupByCinema } from '@/utils/movie/group-by-cinema';
 import Ionicons from '@react-native-vector-icons/ionicons';
-import { useState } from 'react';
+import { router } from 'expo-router';
+import { useMemo, useState } from 'react';
 import { Pressable, SectionList, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import styles from './home-view.styles';
-import { router } from 'expo-router';
-
-// the list is made of "sections": one per cinema, each with a list of movies
-type Item = { movie: Movie; times: string[] };
-type Section = { title: string; data: Item[] };
-
-// this takes all the showings and groups them by cinema
-function buildSections(search: string, filters: MovieFilters): Section[] {
-  const sections: Section[] = [];
-
-  for (const showing of MOCK_SHOWINGS) {
-    // finds the movie this showing is for
-    const movie = MOCK_MOVIES.find((m) => m.id === showing.movieId);
-    if (!movie) continue; // skip and go to next
-
-    if (!movie.title.toLowerCase().includes(search.toLowerCase())) continue;
-
-    if (movie.imdb < filters.imdbMin) continue;
-    if (movie.rottenTomatoes < filters.rtMin) continue;
-    if (filters.ageRating !== 'All ratings' && movie.ageRating !== filters.ageRating) continue; 
-
-    const times = showing.times.filter((t) => t >= filters.from && t <= filters.to);
-    if (times.length === 0) continue;
-
-
-    // puts the movie in its cinema's section, creates the section if it's new
-    let section = sections.find((s) => s.title === showing.cinema);
-    if (!section) {
-      section = { title: showing.cinema, data: [] };
-      sections.push(section);
-    }
-    section.data.push({ movie, times });
-  }
-
-  return sections;
-}
 
 export function HomeView() {
-  // "State": values the screen remembers, which re-draw the screen when changed
-  const [search, setSearch] = useState('');
   const [showFilters, setShowFilters] = useState(false);
-  const [filters, setFilters] = useState(DEFAULT_FILTERS);
 
-  const sections = buildSections(search, filters);
+  const search = useFilterStore((state) => state.search);
+  const setSearch = useFilterStore((state) => state.setSearch);
+  const filters = useFilterStore((state) => state.filters);
+
+  const {
+    data: movies,
+    isPending,
+    isError,
+    refetch,
+    isRefetching,
+  } = useShowtimes();
+  // Cinema names from /theaters, so they match the Cinemas tab (optional)
+  const { data: cinemas } = useCinemas();
+
+  const sections = useMemo(() => {
+    if (!movies) return [];
+    const names = new Map(
+      (cinemas ?? []).map((cinema) => [cinema.id, cinema.name]),
+    );
+    return groupByCinema(filterShowtimeMovies(movies, search, filters), names);
+  }, [movies, cinemas, search, filters]);
+
+  function renderList() {
+    if (isPending) return <LoadingState message="Loading today's movies…" />;
+
+    if (isError) {
+      return (
+        <ErrorState
+          message="Could not load today's showtimes"
+          onRetry={() => refetch()}
+          isRetrying={isRefetching}
+        />
+      );
+    }
+
+    return (
+      <SectionList
+        contentContainerStyle={{ flexGrow: 1 }}
+        sections={sections}
+        stickySectionHeadersEnabled={true}
+        keyExtractor={(item) => String(item.movie.id)}
+        renderSectionHeader={({ section }) => (
+          <SectionHeader title={section.title} />
+        )}
+        renderItem={({ item }) => (
+          <MovieRow
+            movie={item.movie}
+            screenings={item.screenings}
+            onPress={() =>
+              router.push({
+                pathname: '/movies/[id]',
+                params: { id: String(item.movie.id) },
+              })
+            }
+          />
+        )}
+        ListEmptyComponent={
+          <EmptyState
+            message="No movies match your filters"
+            icon="search-outline"
+          />
+        }
+      />
+    );
+  }
 
   return (
     <SafeAreaView style={styles.screen} edges={['top']}>
@@ -89,41 +117,12 @@ export function HomeView() {
 
         {/* Only show the panel when showFilters is true */}
         {showFilters && (
-          <FilterPanel
-            onApply={(newFilters) => {
-              setFilters(newFilters);
-              setShowFilters(false);
-            }}
-          />
+          <FilterPanel onApplied={() => setShowFilters(false)} />
         )}
       </View>
 
       {/* ---- The list of cinemas and movies ---- */}
-      <SectionList
-        contentContainerStyle={{ flexGrow: 1 }}
-        sections={sections}
-        stickySectionHeadersEnabled={true}
-        keyExtractor={(item, index) => `${item.movie.id}-${index}`}
-        renderSectionHeader={({ section }) => (
-          <SectionHeader title={section.title} />
-        )}
-        renderItem={({ item }) => (
-          <MovieRow
-            movie={item.movie}
-            times={item.times}
-            onPress={() =>
-              router.push({
-                pathname: '/movies/[id]',
-                params: { id: String(item.movie.id) },
-              })
-            }
-          />
-        )}
-        ListEmptyComponent={
-          <EmptyState message="No movies match your filters" />
-        }
-      />
+      {renderList()}
     </SafeAreaView>
   );
-  //<Text style={styles.empty}>No movies match.</Text>}
 }

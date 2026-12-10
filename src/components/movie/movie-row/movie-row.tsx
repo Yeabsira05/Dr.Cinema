@@ -1,38 +1,39 @@
-import type { Movie } from '@/types/movie';
+import { ShowtimeChip } from '@/components/common/showtime-chip/showtime-chip';
+import type { MovieSummary, Screening } from '@/types/movie';
 import Ionicons from '@react-native-vector-icons/ionicons';
+import { Image } from 'expo-image';
 import { Pressable, Text, View } from 'react-native';
-import styles from './movie-row.styles';
-
-const CHEVRON_COLOR = '#9ca3af';
+import styles, { CHEVRON_COLOR } from './movie-row.styles';
 
 type MovieRowProps = {
-  movie: Movie;
-  times: string[];
-  onPress?: () => void; // To-do: route to movie detail screen when it exists
+  movie: MovieSummary;
+  screenings: Screening[];
+  onPress?: () => void;
 };
 
-// one movie in the list: poster, title, year · genre, and showtime chips.
-export function MovieRow({ movie, times, onPress }: MovieRowProps) {
+// One movie in a list: poster, title, year · genres, and showtime chips
+export function MovieRow({ movie, screenings, onPress }: MovieRowProps) {
+  const meta = [movie.year, movie.genres.join(', ')].filter(Boolean).join(' · ');
+
   return (
     <Pressable
       style={({ pressed }) => [styles.container, pressed && styles.pressed]}
       onPress={onPress}
     >
-      {/* grey box in place of the poster, until we have real images */}
-      <View style={styles.poster} />
+      {movie.poster ? (
+        <Image source={movie.poster} style={styles.poster} contentFit="cover" />
+      ) : (
+        <View style={styles.poster} />
+      )}
 
       <View style={styles.info}>
         <Text style={styles.title}>{movie.title}</Text>
-        <Text style={styles.meta}>
-          {movie.year} · {movie.genre}
-        </Text>
+        {meta ? <Text style={styles.meta}>{meta}</Text> : null}
 
-        {/* one blue chip per showtime */}
         <View style={styles.times}>
-          {times.map((time) => (
-            <View key={time} style={styles.chip}>
-              <Text style={styles.chipText}>{time}</Text>
-            </View>
+          {screenings.map((screening) => (
+            // purchaseUrl is unique; the same time can appear twice (two halls)
+            <ShowtimeChip key={screening.purchaseUrl} time={screening.time} />
           ))}
         </View>
       </View>
