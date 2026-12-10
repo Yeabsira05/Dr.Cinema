@@ -7,7 +7,7 @@ function passesMinimum(rating: number | null, minimum: number): boolean {
 
 function passesAgeRating(rating: number | null, wanted: number | null): boolean {
   if (wanted === null) return true; // "All ratings"
-  return rating === wanted || rating === null; // unrated movies are kept
+  return rating === wanted; // unrated movies (null) don't match a specific rating
 }
 
 // Applies the Home search and filters. Screenings outside the time range are
