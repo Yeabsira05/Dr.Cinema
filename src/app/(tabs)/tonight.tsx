@@ -1,17 +1,5 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { TonightView } from '@/views/tonight/tonight-view/tonight-view';
 
-export default function Tab() {
-  return (
-    <View style={styles.container}>
-      <Text>Tab [Tonight]</Text>
-    </View>
-  );
+export default function TonightScreen() {
+  return <TonightView />;
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-});
