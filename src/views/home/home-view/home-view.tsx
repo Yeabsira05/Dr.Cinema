@@ -27,7 +27,15 @@ function buildSections(search: string, filters: MovieFilters): Section[] {
     const movie = MOCK_MOVIES.find((m) => m.id === showing.movieId);
     if (!movie) continue; // skip and go to next
 
-    const times = showing.times;
+    if (!movie.title.toLowerCase().includes(search.toLowerCase())) continue;
+
+    if (movie.imdb < filters.imdbMin) continue;
+    if (movie.rottenTomatoes < filters.rtMin) continue;
+    if (filters.ageRating !== 'All ratings' && movie.ageRating !== filters.ageRating) continue; 
+
+    const times = showing.times.filter((t) => t >= filters.from && t <= filters.to);
+    if (times.length === 0) continue;
+
 
     // puts the movie in its cinema's section, creates the section if it's new
     let section = sections.find((s) => s.title === showing.cinema);
