@@ -1,6 +1,7 @@
 import { Image, Text, View } from 'react-native';
 import type { ApiMovie } from '@/types/api/movie';
 import styles from './movie-info.styles';
+import { WatchlistButton } from '@/components/watchlist/watchlist-button';
 
 type MovieInfoProps = {
   movie: ApiMovie;
@@ -54,6 +55,7 @@ export function MovieInfo({ movie }: MovieInfoProps) {
                 : `${movie.ratings.rotten_critics}%`}
             </Text>
           </View>
+          <WatchlistButton key={movie.id} movieId={movie.id} />
         </View>
       </View>
 

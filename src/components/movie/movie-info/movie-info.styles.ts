@@ -43,15 +43,15 @@ export default StyleSheet.create({
   ratings: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    gap: 10,
+    gap: 8,
   },
 
   rating: {
     backgroundColor: '#eff6ff',
-    paddingHorizontal: 10,
-    paddingVertical: 8,
+    paddingHorizontal: 8,
+    paddingVertical: 6,
     borderRadius: 8,
-    fontSize: 14,
+    fontSize: 13,
     fontWeight: '600',
     color: '#1e40af',
   },

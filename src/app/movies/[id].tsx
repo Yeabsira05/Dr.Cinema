@@ -3,15 +3,26 @@ import { Text } from 'react-native';
 import { MovieDetailView } from '@/views/movie/movie-detail-view';
 
 export default function MovieDetailScreen() {
-  const { id } = useLocalSearchParams<{ id: string }>();
+  const { id, cinemaId: cinemaIdParam } = useLocalSearchParams<{
+    id: string;
+    cinemaId?: string;
+  }>();
 
-  // Route parameters arrive as text.
   const movieId = Number(id);
+
+  const cinemaId =
+    cinemaIdParam === undefined ? undefined : Number(cinemaIdParam);
 
   if (!Number.isInteger(movieId) || movieId <= 0) {
     return <Text>Invalid movie ID.</Text>;
   }
 
+  if (
+    cinemaId !== undefined &&
+    (!Number.isInteger(cinemaId) || cinemaId <= 0)
+  ) {
+    return <Text>Invalid cinema ID.</Text>;
+  }
   return (
     <>
       <Stack.Screen
@@ -27,7 +38,7 @@ export default function MovieDetailScreen() {
           },
         }}
       />
-      <MovieDetailView movieId={movieId} />
+      <MovieDetailView movieId={movieId} cinemaId={cinemaId} />
     </>
   );
 }
