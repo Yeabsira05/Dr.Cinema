@@ -4,7 +4,9 @@ import { WebView } from 'react-native-webview';
 import { ActionButton } from '@/components/common/action-button';
 import { EmptyState } from '@/components/common/empty-state/empty-state';
 import styles from './movie-trailer.styles';
-import * as Application from 'expo-application';
+
+// YouTube embeds fail with Error 153 unless a referrer is sent; any fixed origin works.
+const TRAILER_REFERER = 'https://dr-cinema.app';
 
 type MovieTrailerProps = {
   youtubeId: string | null; // null = this movie has no trailer
@@ -16,13 +18,6 @@ export function MovieTrailer({ youtubeId }: MovieTrailerProps) {
   if (!youtubeId) {
     return <EmptyState message="No trailer available." />;
   }
-  const appId = Application.applicationId;
-
-  if (!appId) {
-    return <EmptyState message="Trailer playback requires the mobile app." />;
-  }
-
-  const referer = `https://${appId.toLowerCase()}`;
 
   return (
     <View style={styles.container}>
@@ -37,7 +32,7 @@ export function MovieTrailer({ youtubeId }: MovieTrailerProps) {
             source={{
               uri: `https://www.youtube.com/embed/${youtubeId}?playsinline=1`,
               headers: {
-                Referer: referer,
+                Referer: TRAILER_REFERER,
               },
             }}
             style={styles.webview}
