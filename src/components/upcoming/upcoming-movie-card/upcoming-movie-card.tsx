@@ -1,17 +1,17 @@
 import { Image, Pressable, Text, View } from 'react-native';
 import type { UpcomingMovie } from '@/types/upcoming';
 import { formatDate } from '@/utils/common/format-date';
-import { styles } from './upcoming-movie-card.styles';
+import styles from './upcoming-movie-card.styles';
 
 type UpcomingMovieCardProps = {
   movie: UpcomingMovie;
-  onPress: (movieId: number) => void;
+  onPress: () => void;
 };
 
 export function UpcomingMovieCard({ movie, onPress }: UpcomingMovieCardProps) {
   return (
     <Pressable
-      onPress={() => onPress(movie.id)}
+      onPress={onPress}
       accessibilityRole="button"
       accessibilityLabel={`Open ${movie.title}`}
       style={({ pressed }) => [styles.container, pressed && styles.pressed]}

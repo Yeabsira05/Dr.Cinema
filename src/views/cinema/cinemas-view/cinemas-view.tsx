@@ -1,7 +1,7 @@
 import { CinemaList } from '@/components/cinema/cinema-list/cinema-list';
 import { ErrorState } from '@/components/common/error-state/error-state';
 import { LoadingState } from '@/components/common/loading-state/loading-state';
-import { useCinemas } from '@/hooks/queries/useCinemas';
+import { useCinemas } from '@/hooks/queries/use-cinemas';
 import { router } from 'expo-router';
 
 export function CinemasView() {

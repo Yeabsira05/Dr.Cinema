@@ -1,5 +1,5 @@
 import { Alert, Linking, Pressable, Text, View } from 'react-native';
-import { useShowtimes } from '@/hooks/queries/useShowtimes';
+import { useShowtimes } from '@/hooks/queries/use-showtimes';
 import { LoadingState } from '@/components/common/loading-state/loading-state';
 import { ErrorState } from '@/components/common/error-state/error-state';
 import { EmptyState } from '@/components/common/empty-state/empty-state';

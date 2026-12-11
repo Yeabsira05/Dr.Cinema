@@ -1,4 +1,4 @@
-import { useMovie } from '@/hooks/queries/useMovie';
+import { useMovie } from '@/hooks/queries/use-movie';
 import { MovieInfo } from '@/components/movie/movie-info/movie-info';
 import { Stack } from 'expo-router';
 import { ScrollView } from 'react-native';

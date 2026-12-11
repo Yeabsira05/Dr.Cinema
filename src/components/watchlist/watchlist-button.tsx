@@ -1,7 +1,7 @@
 import { Text, View } from 'react-native';
 import { ActionButton } from '@/components/common/action-button';
-import { useMovieStatus } from '@/hooks/queries/useMovieStatus';
-import { useUpdateWatchlist } from '@/hooks/mutations/useUpdateWatchlist';
+import { useMovieStatus } from '@/hooks/queries/use-movie-status';
+import { useUpdateWatchlist } from '@/hooks/mutations/use-update-watchlist';
 import styles from './watchlist-button.styles';
 
 type WatchlistButtonProps = {

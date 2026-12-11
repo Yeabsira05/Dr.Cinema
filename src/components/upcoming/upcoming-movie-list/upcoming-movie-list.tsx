@@ -18,7 +18,7 @@ export function UpcomingMovieList({
       data={movies}
       keyExtractor={(movie) => String(movie.id)}
       renderItem={({ item }) => (
-        <UpcomingMovieCard movie={item} onPress={onOpenMovie} />
+        <UpcomingMovieCard movie={item} onPress={() => onOpenMovie(item.id)} />
       )}
       ListEmptyComponent={<EmptyState message="No upcoming movies yet" />}
     />
