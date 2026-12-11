@@ -3,7 +3,15 @@ import { Tabs } from 'expo-router';
 
 export default function TabLayout() {
   return (
-    <Tabs screenOptions={{ tabBarActiveTintColor: 'blue' }}>
+    <Tabs
+      screenOptions={{
+        tabBarActiveTintColor: 'blue',
+        // Large, bold, left-aligned titles to match Home's "Today" heading
+        headerTitleAlign: 'left',
+        headerTitleStyle: { fontSize: 28, fontWeight: '800' },
+        headerShadowVisible: false,
+      }}
+    >
       <Tabs.Screen
         name="index"
         options={{
