@@ -38,6 +38,8 @@ EXPO_PUBLIC_KVIKMYNDIR_KEY=your-key-here
 
 `.env` is not committed. The app targets Android/iOS; the web build is not supported (`expo-secure-store` does not work in a browser).
 
+**Tested on:** Samsung Galaxy A71 (Android 13) and iPhone 15 Pro Max (iOS 27.2.1), both running the app in Expo Go.
+
 ## Scripts
 
 | Command                           | What it does                      |
