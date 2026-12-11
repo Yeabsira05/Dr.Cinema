@@ -1,5 +1,6 @@
 import { Image, Pressable, Text, View } from 'react-native';
 import type { UpcomingMovie } from '@/types/upcoming';
+import { formatDate } from '@/utils/common/format-date';
 import { styles } from './upcoming-movie-card.styles';
 
 type UpcomingMovieCardProps = {
@@ -30,7 +31,10 @@ export function UpcomingMovieCard({ movie, onPress }: UpcomingMovieCardProps) {
 
       <View style={styles.details}>
         <Text style={styles.title}>{movie.title}</Text>
-        <Text>Release date: {movie.premiere_is || 'Not announced'}</Text>
+        <Text>
+          Release date:{' '}
+          {movie.releaseDate ? formatDate(movie.releaseDate) : 'Not announced'}
+        </Text>
       </View>
     </Pressable>
   );

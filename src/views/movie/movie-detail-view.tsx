@@ -1,9 +1,10 @@
 import { useMovie } from '@/hooks/queries/useMovie';
 import { MovieInfo } from '@/components/movie/movie-info/movie-info';
+import { Stack } from 'expo-router';
 import { ScrollView } from 'react-native';
+import styles from './movie-detail-view.styles';
 import { LoadingState } from '@/components/common/loading-state/loading-state';
 import { ErrorState } from '@/components/common/error-state/error-state';
-import { EmptyState } from '@/components/common/empty-state/empty-state';
 import { MovieTrailer } from '@/components/movie-trailer/movie-trailer';
 import { MovieShowtimes } from '@/components/movie/movie-showtimes/movie-showtimes';
 
@@ -35,16 +36,12 @@ export function MovieDetailView({ movieId, cinemaId }: MovieDetailViewProps) {
     );
   }
 
-  if (!movie) {
-    return <EmptyState message="Movie not found." />;
-  }
   return (
-    <ScrollView
-      style={{ flex: 1, backgroundColor: 'white' }}
-      contentContainerStyle={{ padding: 16, paddingBottom: 32 }}
-    >
+    <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
+      {/* The movie's title in the header bar, like the cinema screen */}
+      <Stack.Screen options={{ title: movie.title }} />
       <MovieInfo movie={movie} />
-      <MovieTrailer key={movie.id} trailers={movie.trailers} />
+      <MovieTrailer key={movie.id} youtubeId={movie.trailerYoutubeId} />
       <MovieShowtimes movieId={movieId} cinemaId={cinemaId} />
     </ScrollView>
   );

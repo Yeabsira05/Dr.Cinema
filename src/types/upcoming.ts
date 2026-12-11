@@ -1,10 +1,7 @@
+// A movie coming to cinemas (built by services/upcoming.ts)
 export type UpcomingMovie = {
   id: number;
   title: string;
   poster: string | null;
-  premiere_is: string | null;
-};
-
-export type UpcomingResponse = {
-  data: UpcomingMovie[];
+  releaseDate: string | null; // "YYYY-MM-DD", null = not announced
 };

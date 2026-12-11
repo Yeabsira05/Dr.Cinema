@@ -1,13 +1,14 @@
 import type { UpcomingMovie } from '@/types/upcoming';
 
+// Soonest release first; movies without a date go last
 export function sortUpcomingMovies(movies: UpcomingMovie[]): UpcomingMovie[] {
   // Copy the array so sorting doesn't change the original data.
   return [...movies].sort((a, b) => {
-    if (!a.premiere_is && !b.premiere_is) return 0; // both go last
-    if (!a.premiere_is) return 1; // a goes after b
-    if (!b.premiere_is) return -1; // a goes before b
+    if (!a.releaseDate && !b.releaseDate) return 0;
+    if (!a.releaseDate) return 1;
+    if (!b.releaseDate) return -1;
 
-    // compares the two dates as text
-    return a.premiere_is.localeCompare(b.premiere_is);
+    // "YYYY-MM-DD" dates sort correctly as text
+    return a.releaseDate.localeCompare(b.releaseDate);
   });
 }
