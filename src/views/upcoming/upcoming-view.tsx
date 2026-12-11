@@ -2,7 +2,7 @@ import { router } from 'expo-router';
 import { ErrorState } from '@/components/common/error-state/error-state';
 import { LoadingState } from '@/components/common/loading-state/loading-state';
 import { UpcomingMovieList } from '@/components/upcoming/upcoming-movie-list/upcoming-movie-list';
-import { useUpcomingMovies } from '@/hooks/queries/useUpcomingMovies';
+import { useUpcomingMovies } from '@/hooks/queries/use-upcoming-movies';
 import { sortUpcomingMovies } from '@/utils/upcoming/sort-upcoming-movies';
 
 export function UpcomingView() {

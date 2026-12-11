@@ -1,4 +1,4 @@
-import { useSignOut } from '@/hooks/auth/useSignOut';
+import { useSignOut } from '@/hooks/auth/use-sign-out';
 import Ionicons from '@react-native-vector-icons/ionicons';
 import { Alert, Pressable } from 'react-native';
 import styles, { ICON_COLOR, ICON_SIZE } from './sign-out-button.styles';

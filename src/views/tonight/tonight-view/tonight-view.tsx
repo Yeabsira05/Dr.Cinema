@@ -6,11 +6,11 @@ import { SectionHeader } from '@/components/common/section-header/section-header
 import { ServicePicker } from '@/components/tonight/service-picker/service-picker';
 import { StreamingMovieRow } from '@/components/tonight/streaming-movie-row/streaming-movie-row';
 import { TonightFilters } from '@/components/tonight/tonight-filters/tonight-filters';
-import { useMyServices } from '@/hooks/queries/useMyServices';
-import { useProviders } from '@/hooks/queries/useProviders';
-import { useSaveServices } from '@/hooks/queries/useSaveServices';
-import { useStreamingMovies } from '@/hooks/queries/useStreamingMovies';
-import { useWatchlist } from '@/hooks/queries/useWatchlist';
+import { useMyServices } from '@/hooks/queries/use-my-services';
+import { useProviders } from '@/hooks/queries/use-providers';
+import { useSaveServices } from '@/hooks/queries/use-save-services';
+import { useStreamingMovies } from '@/hooks/queries/use-streaming-movies';
+import { useWatchlist } from '@/hooks/queries/use-watchlist';
 import { useTonightFilterStore } from '@/stores/use-tonight-filter-store';
 import { filterStreamingMovies } from '@/utils/streaming/filter-streaming-movies';
 import { router } from 'expo-router';

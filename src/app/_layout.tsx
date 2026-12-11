@@ -1,4 +1,4 @@
-import { useRestoreSession } from '@/hooks/queries/useRestoreSession';
+import { useRestoreSession } from '@/hooks/queries/use-restore-session';
 import { useAuthStore } from '@/stores/use-auth-store';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { Stack } from 'expo-router';

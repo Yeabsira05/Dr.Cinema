@@ -5,8 +5,8 @@ import { EmptyState } from '@/components/common/empty-state/empty-state';
 import { ErrorState } from '@/components/common/error-state/error-state';
 import { LoadingState } from '@/components/common/loading-state/loading-state';
 import { MovieRow } from '@/components/movie/movie-row/movie-row';
-import { useShowtimes } from '@/hooks/queries/useShowtimes';
-import { useWatchlist } from '@/hooks/queries/useWatchlist';
+import { useShowtimes } from '@/hooks/queries/use-showtimes';
+import { useWatchlist } from '@/hooks/queries/use-watchlist';
 import styles from './watchlist-view.styles';
 
 export function WatchlistView() {
