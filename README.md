@@ -18,7 +18,7 @@ A React Native (Expo) app that helps you decide what to watch — in the cinema 
 | Watchlist | The user's "Langar að sjá" list, marked with where and when a movie is showing today. Add/remove from the movie screen updates it immediately.                                                                                                                                 |
 | Tonight   | Choose your streaming services (saved to your account) and see which watchlist movies you can stream now, filtered by service and maximum duration.                                                                                                                            |
 
-TODO: extras — none implemented
+Extras: none implemented.
 
 ## Getting started
 
@@ -30,7 +30,7 @@ cp .env.example .env    # then add your API key
 npx expo start          # scan the QR code with Expo Go
 ```
 
-`.env` needs one variable — a personal key created under _Stillingar_ on kvikmyndir.is ([forritaskil](https://kvikmyndir.is/forritaskil)):
+`.env` needs one variable — a personal key created under _Stillingar_ while logged in on kvikmyndir.is ([forritaskil](https://kvikmyndir.is/forritaskil)):
 
 ```
 EXPO_PUBLIC_KVIKMYNDIR_KEY=your-key-here
@@ -84,7 +84,7 @@ docs/           component graphs for every screen
 
 ## Component graphs
 
-`docs/` contains a component graph for each screen (`Dr-Cinema-components.pdf`, source in `Dr-Cinema-components.drawio`): app navigation, every screen with its components marked on a screenshot, and the shared components with where they are used.
+`docs/` contains the component graphs as images, one per page: app navigation, every screen with its components marked on a screenshot, and the shared components with where they are used.
 
 ## Credits
 
