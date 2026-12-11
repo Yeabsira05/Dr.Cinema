@@ -16,10 +16,6 @@ type CinemaDetailViewProps = {
 };
 
 export function CinemaDetailView({ cinemaId }: CinemaDetailViewProps) {
-  // TODO, if either cinema or showtimes fail, entire page is unuseable,
-  // Instead just display refetch or something in respective components
-  // eg instead of flatlist, display refetch th
-
   const {
     data: cinema,
     isPending: isCinemaPending,
@@ -65,7 +61,19 @@ export function CinemaDetailView({ cinemaId }: CinemaDetailViewProps) {
 
   return (
     <View style={styles.screen}>
-      <Stack.Screen options={{ title: cinema.name }} />
+      <Stack.Screen
+        options={{
+          title: cinema.name,
+          headerTransparent: false,
+          headerStyle: {
+            backgroundColor: '#fff',
+          },
+          headerTintColor: '#111827',
+          contentStyle: {
+            backgroundColor: '#fff',
+          },
+        }}
+      />
       <CinemaInfoCard cinema={cinema} />
       <SectionHeader title="Today" />
       <FlatList
