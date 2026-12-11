@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { ActionButton } from '@/components/common/action-button';
-import { styles } from './login-form.styles';
+import styles from './login-form.styles';
 import type { LoginCredentials } from '@/types/auth';
 import { Text, TextInput, View } from 'react-native';
 
