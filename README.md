@@ -4,7 +4,7 @@ A React Native (Expo) app that helps you decide what to watch — in the cinema 
 
 **Group:** Group 10
 **Team:** Kormákur Örn Magnússon · Yeabsira Tesfaye · Sara Elísabet Jónsdóttir
-**Repository:** https://github.com/Yeabsira05/Dr.Cinema
+**Repository:** https://github.com/yeabsiraassefa/Dr.Cinema
 
 ## Features
 
